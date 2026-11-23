@@ -1,0 +1,19 @@
+GiftID,Date,Donor,Amount,Currency,Channel,PaymentRef
+G101,2026-10-05,Avery Tremblay,50.0,CAD,Fundraise Up,PAY101
+G102,2026-10-06,Harper Nakamura,750.0,CAD,Fundraise Up,PAY102
+G103,2026-10-07,Kai Moreau,100.0,CAD,Fundraise Up,PAY103
+G104,2026-10-05,Elliot Dubois,80.0,CAD,Fundraise Up,PAY104
+G106,2026-10-08,Jules Lindqvist,120.0,CAD,Fundraise Up,PAY106
+G107,2026-10-09,Morgan Bellamy,40.0,CAD,Fundraise Up,PAY107
+G108,2026-10-09,Quinn Rasmussen,100.0,USD,Fundraise Up,PAY108
+G109,2026-10-10,Bodhi Achterberg,200.0,CAD,Fundraise Up,PAY109
+G110,2026-10-10,Sasha Castellano,125.0,CAD,Fundraise Up,PAY110
+G111,2026-10-11,Wren Esposito,250.0,CAD,Fundraise Up,PAY111
+G112,2026-10-12,Blake Fontaine,300.0,CAD,Cheque,CHQ-4471
+G113,2026-10-12,Robert Okafor,120.0,CAD,E-transfer,ETR-501
+G114,2026-10-12,Rosa Okafor,120.0,CAD,E-transfer,ETR-502
+G120,2026-10-13,Riley Thompson,2.0,CAD,Fundraise Up,PAY120
+G121,2026-10-13,Riley Thompson,2.0,CAD,Fundraise Up,PAY121
+G122,2026-10-13,Riley Thompson,2.0,CAD,Fundraise Up,PAY122
+G116,2026-10-16,Tatum Gallagher,75.0,CAD,Fundraise Up,PAY116
+G117,2026-10-16,Noor Haddad,40.0,CAD,Cheque,CHQ-4472

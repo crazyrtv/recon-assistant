@@ -1,0 +1,21 @@
+{
+ "machine": "arm64 \u00b7 Python 3.10.9",
+ "seed": 21,
+ "rows": [
+  {
+   "gifts": 1000,
+   "cases": 1041,
+   "generate_s": 0.4,
+   "import_s": 0.5,
+   "engine_s": 0.12,
+   "bulk_share": 0.8079,
+   "signoff_share": 0.1139,
+   "exception_share": 0.0782,
+   "full_accuracy": 1.0,
+   "exception_recall": 1.0,
+   "false_matches": 0,
+   "missed_matches": 0,
+   "bridge_unexplained": 0.0
+  }
+ ]
+}

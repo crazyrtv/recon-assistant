@@ -1,0 +1,306 @@
+[
+ {
+  "key": "REF:PAY201",
+  "group": "Everyday",
+  "what": "Clean $50 Stripe gift",
+  "expect": "Matched",
+  "show": "One-click pile (small, every check passed)",
+  "route": "bulk"
+ },
+ {
+  "key": "REF:PAY202",
+  "group": "Everyday",
+  "what": "Clean $750 gift",
+  "expect": "Matched",
+  "show": "Sign-off pile: $500+ is always signed off individually",
+  "route": "signoff"
+ },
+ {
+  "key": "REF:PAY203",
+  "group": "Everyday",
+  "what": "Money arrived 3 days later",
+  "expect": "Matched - Timing Difference",
+  "show": "Timeline shows the gap",
+  "route": "bulk"
+ },
+ {
+  "key": "REF:CHQ4471",
+  "group": "Everyday",
+  "what": "Cheque - number only in the bank description",
+  "expect": "Matched",
+  "show": "Matched by 'reference in bank narrative'",
+  "route": "bulk"
+ },
+ {
+  "key": "REF:PAY210",
+  "group": "Missing",
+  "what": "Stripe charged, money never reached the bank",
+  "expect": "Missing Deposit",
+  "show": "Dashed red bank box in the trace",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY211",
+  "group": "Missing",
+  "what": "Money arrived, nobody entered the gift",
+  "expect": "Missing Donation",
+  "show": "Receipting risk: no donor record",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY212",
+  "group": "Missing",
+  "what": "Gift and deposit, but no Stripe record",
+  "expect": "Missing Processor Record",
+  "show": "Ask for the processor export",
+  "route": "exception"
+ },
+ {
+  "key": "ORPHAN:bank:B213#1",
+  "group": "Missing",
+  "what": "Bank interest - not a donation",
+  "expect": "Unidentified Deposit",
+  "show": "Ask AI: it recognises bank interest",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY214",
+  "group": "Missing",
+  "what": "Given on the last day of bank data",
+  "expect": "In Transit / Not Yet Due",
+  "show": "Nothing to do - matches when tomorrow's bank file arrives",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY220",
+  "group": "Amounts",
+  "what": "Ledger posted $25 instead of $250",
+  "expect": "GL Posting Issue",
+  "show": "'What to do' names the fix: +$225.00",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY221",
+  "group": "Amounts",
+  "what": "Gift keyed $125, card charged $152",
+  "expect": "Amount Mismatch",
+  "show": "Hint: digits in a different order",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY222",
+  "group": "Amounts",
+  "what": "Bank deposit 50 cents short",
+  "expect": "Deposit Variance",
+  "show": "Expected vs actual shown on the check",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY223",
+  "group": "Amounts",
+  "what": "Bank deposit one cent off",
+  "expect": "Deposit Variance",
+  "show": "Exact to the cent - even 1 cent goes to a person",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY230",
+  "group": "Refunds & duplicates",
+  "what": "$20 partial refund",
+  "expect": "Manual Review - Refund",
+  "show": "Checklist: authorisation, ledger reversal, receipt",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY231",
+  "group": "Refunds & duplicates",
+  "what": "Card holder disputed the gift (chargeback + $15 fee)",
+  "expect": "Manual Review - Chargeback",
+  "show": "Evidence deadline and response steps",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY232",
+  "group": "Refunds & duplicates",
+  "what": "Same Stripe row exported twice",
+  "expect": "Potential Duplicate",
+  "show": "Counted once; both rows shown",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY234",
+  "group": "Refunds & duplicates",
+  "what": "Same donor charged $100 twice on one day",
+  "expect": "Possible Double Charge",
+  "show": "Ask the donor before receipting both",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY235",
+  "group": "Refunds & duplicates",
+  "what": "Monthly pre-authorised debit bounced (NSF)",
+  "expect": "PAD Returned (NSF)",
+  "show": "Steps: contact donor, reverse ledger, hold receipt",
+  "route": "exception"
+ },
+ {
+  "key": "REF:ETR501",
+  "group": "Judgement & risk",
+  "what": "Two Okafors gave $120; bank says 'BOB OKAFOR'",
+  "expect": "Needs Investigation",
+  "show": "Ask AI -> suggests Robert; 'Start from the AI suggestion'",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY250",
+  "group": "Judgement & risk",
+  "what": "Three $2 gifts from one donor in a day",
+  "expect": "Unusual Activity",
+  "show": "Card testing signal on the item",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY260",
+  "group": "Teach once",
+  "what": "Stripe charged 3.5% (international card)",
+  "expect": "Fee Anomaly",
+  "show": "Correct -> Matched, tick Teach: PAY261 fixes itself",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY261",
+  "group": "Teach once",
+  "what": "Same 3.5% fee - the twin",
+  "expect": "Fee Anomaly",
+  "show": "Leave it: becomes Matched after you teach PAY260",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY262",
+  "group": "Teach once",
+  "what": "Weekend payout: 5 days to the bank",
+  "expect": "Matched - Timing Difference",
+  "show": "Confirm, tick Teach: PAY263 moves to one-click",
+  "route": "signoff"
+ },
+ {
+  "key": "REF:PAY263",
+  "group": "Teach once",
+  "what": "Same 5-day payout - the twin",
+  "expect": "Matched - Timing Difference",
+  "show": "Leave it: speeds up after you teach PAY262",
+  "route": "signoff"
+ },
+ {
+  "key": "REF:PAY270",
+  "group": "Teach once",
+  "what": "UK gift in GBP, no rate file",
+  "expect": "Manual Review - FX",
+  "show": "Confirm with Teach: the 1.72 rate is learned, PAY271/272 match",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY271",
+  "group": "Teach once",
+  "what": "Another GBP gift at the same rate",
+  "expect": "Manual Review - FX",
+  "show": "Leave it: matches after you teach PAY270",
+  "route": "exception"
+ },
+ {
+  "key": "REF:CHQ4480",
+  "group": "Teach once",
+  "what": "Cheque with no ledger line of its own (booked in a monthly summary)",
+  "expect": "GL Posting Issue",
+  "show": "Confirm with Teach: CHQ4481 stops being flagged",
+  "route": "exception"
+ },
+ {
+  "key": "REF:CHQ4481",
+  "group": "Teach once",
+  "what": "Another cheque with no ledger line - the twin",
+  "expect": "GL Posting Issue",
+  "show": "Leave it: matches after you teach CHQ4480",
+  "route": "exception"
+ },
+ {
+  "key": "PAYOUT:PO-280",
+  "group": "Payouts & FX evidence",
+  "what": "One bank deposit for a payout of 3 gifts (ledger posts the payout)",
+  "expect": "Matched",
+  "show": "Trace shows the 3 charges feeding one deposit",
+  "route": "bulk"
+ },
+ {
+  "key": "PAYOUT:PO-290",
+  "group": "Payouts & FX evidence",
+  "what": "Payout lists the same charge twice",
+  "expect": "Payout Variance",
+  "show": "Check: 'Payout lists each charge once' fails",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY300",
+  "group": "Payouts & FX evidence",
+  "what": "US$500 converted at the approved rate, less a $1.50 fee",
+  "expect": "Matched",
+  "show": "Check: exact to the cent, round half up",
+  "route": "signoff"
+ },
+ {
+  "key": "REF:PAY301",
+  "group": "Payouts & FX evidence",
+  "what": "Rate applied the wrong way round",
+  "expect": "Manual Review - FX",
+  "show": "'What to do': rate applied the wrong way round",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY302",
+  "group": "Payouts & FX evidence",
+  "what": "Rate not approved (draft notice)",
+  "expect": "Manual Review - FX",
+  "show": "Balancing deposit is not enough without approval",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY310",
+  "group": "Bad source data",
+  "what": "Stripe date is 30 February",
+  "expect": "Invalid Source Data",
+  "show": "Never guessed: fix in the source and re-export",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY311",
+  "group": "Bad source data",
+  "what": "Gift amount is text ('not-a-number')",
+  "expect": "Invalid Source Data",
+  "show": "Shows the unreadable value and the row",
+  "route": "exception"
+ },
+ {
+  "key": "REF:PAY5010",
+  "group": "Donors",
+  "what": "Amara Okonkwo - gives $25 every month since August",
+  "expect": "Matched",
+  "show": "Donors page: Trusted - every gift reconciled cleanly",
+  "route": "bulk"
+ },
+ {
+  "key": "REF:PAY5309",
+  "group": "Donors",
+  "what": "Jules Lindqvist also gave in September (October gift was partly refunded)",
+  "expect": "Matched",
+  "show": "Donors page: Needs care - check in about the refund",
+  "route": "bulk"
+ },
+ {
+  "key": "REF:PAY5410",
+  "group": "Donors",
+  "what": "Noah Fitzgerald's October gift never reached the bank",
+  "expect": "Missing Deposit",
+  "show": "Donors page: Recurring - becomes Trusted once the deposit is found",
+  "route": "exception"
+ }
+]

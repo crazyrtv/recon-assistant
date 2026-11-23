@@ -1,0 +1,153 @@
+[
+ {
+  "key": "ordinary",
+  "title": "Ordinary online gifts (30)",
+  "plan": {
+   "2026-10-13": "Not yet due on the day they are given; Matched the next day when the bank file shows the money."
+  }
+ },
+ {
+  "key": "REF:CHQ4471",
+  "title": "Cheque deposited the same day",
+  "plan": {
+   "2026-10-13": "Matched (cheque number read from the bank description)"
+  }
+ },
+ {
+  "key": "REF:ETR501",
+  "title": "E-transfer matched on amount + donor name",
+  "plan": {
+   "2026-10-13": "Matched (name + amount)"
+  }
+ },
+ {
+  "key": "REF:PAY7031",
+  "title": "Money arrived but the gift was entered a day late",
+  "plan": {
+   "2026-10-13": "Missing Donation",
+   "2026-10-14": "Matched - resolved (gift record added)"
+  }
+ },
+ {
+  "key": "REF:PAY7032",
+  "title": "Payment missing from the first Stripe export",
+  "plan": {
+   "2026-10-13": "Missing Processor Record",
+   "2026-10-14": "Matched - resolved"
+  }
+ },
+ {
+  "key": "REF:PAY7033",
+  "title": "Bank deposit arrives 3 days later",
+  "plan": {
+   "2026-10-13": "Not yet due",
+   "2026-10-14": "Not yet due",
+   "2026-10-15": "Not yet due",
+   "2026-10-16": "Matched - Timing Difference"
+  }
+ },
+ {
+  "key": "REF:PAY7034",
+  "title": "Bank deposit never arrives",
+  "plan": {
+   "2026-10-13": "Not yet due",
+   "2026-10-14": "Not yet due",
+   "2026-10-15": "Not yet due",
+   "2026-10-16": "Missing Deposit (now overdue)"
+  }
+ },
+ {
+  "key": "REF:PAY7035",
+  "title": "Gift amount keyed wrongly ($125 vs $152), corrected next day",
+  "plan": {
+   "2026-10-14": "Amount Mismatch",
+   "2026-10-15": "Matched - resolved (corrected row replaces the old one)"
+  }
+ },
+ {
+  "key": "card-testing",
+  "title": "4 tiny gifts from one donor in a day (card testing)",
+  "plan": {
+   "2026-10-14": "Flagged as a risk (exception)",
+   "2026-10-15": "Unusual Activity"
+  }
+ },
+ {
+  "key": "REF:PAY7040",
+  "title": "Large gift ($5,000) needs individual sign-off",
+  "plan": {
+   "2026-10-14": "Not yet due",
+   "2026-10-15": "Matched - sign-off required"
+  }
+ },
+ {
+  "key": "REF:ETR502",
+  "title": "Two Okafors gave $120; the bank says 'BOB OKAFOR'",
+  "plan": {
+   "2026-10-14": "Needs Investigation (AI suggests Robert)",
+   "2026-10-15": "Matched - resolved once Rosa's own transfer arrives"
+  }
+ },
+ {
+  "key": "REF:PAY7041",
+  "title": "Donor gets $40 back two days later",
+  "plan": {
+   "2026-10-14": "Matched",
+   "2026-10-15": "Manual Review - Refund (ledger reversal missing)",
+   "2026-10-16": "Manual Review - Refund (ledger now posted - just confirm)"
+  }
+ },
+ {
+  "key": "REF:PAY7042",
+  "title": "Same Stripe row twice in one export",
+  "plan": {
+   "2026-10-15": "Potential Duplicate (counted once)"
+  }
+ },
+ {
+  "key": "REF:PAY7043",
+  "title": "Gift in US dollars",
+  "plan": {
+   "2026-10-15": "Not yet due",
+   "2026-10-16": "Manual Review - FX (no documented rate loaded)"
+  }
+ },
+ {
+  "key": "REF:PAY7044",
+  "title": "Donor's bank disputes the payment",
+  "plan": {
+   "2026-10-15": "Matched",
+   "2026-10-16": "Manual Review - Chargeback"
+  }
+ },
+ {
+  "key": "interest",
+  "title": "Bank interest (not a donation)",
+  "plan": {
+   "2026-10-16": "Unidentified Deposit"
+  }
+ },
+ {
+  "key": "overlap",
+  "title": "Day 3 bank file repeats two lines from day 2",
+  "plan": {
+   "2026-10-15": "Ignored as 'already imported' - nothing counted twice"
+  }
+ },
+ {
+  "key": "REF:PAY7045",
+  "title": "International card: Stripe charged 3.5%",
+  "plan": {
+   "2026-10-14": "Not yet due (fee warning)",
+   "2026-10-15": "Fee Anomaly"
+  }
+ },
+ {
+  "key": "REF:CHQ4472",
+  "title": "Ledger posted $50 instead of $500, fixed next day",
+  "plan": {
+   "2026-10-13": "GL Posting Issue",
+   "2026-10-14": "Matched - resolved (corrected journal replaces the old one)"
+  }
+ }
+]

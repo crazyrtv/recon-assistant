@@ -1,0 +1,28 @@
+# docker compose up                      -> app on SQLite (data in a volume)
+# docker compose --profile postgres up   -> also starts PostgreSQL (set POSTGRES_PASSWORD and DATABASE_URL in .env first)
+# docker compose --profile llama up      -> also starts a local open-source model (Ollama) for AI assist
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false      # works without a .env; copy .env.example to .env to change settings
+    volumes: ["recon-data:/app/data"]
+    restart: unless-stopped
+
+  db:
+    profiles: ["postgres"]
+    image: postgres:16
+    environment:
+      POSTGRES_USER: recon
+      POSTGRES_DB: recon
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}   # no default on purpose: postgres will not start until you set one in .env
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+
+  ollama:
+    profiles: ["llama"]
+    image: ollama/ollama
+    volumes: ["ollama:/root/.ollama"]
+
+volumes: { recon-data: {}, pg-data: {}, ollama: {} }

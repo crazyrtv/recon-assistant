@@ -1,0 +1,11 @@
+JournalID,Date,Account,Amount,Currency,PaymentRef
+J201R,2026-10-01,Donation Revenue,100.0,CAD,PAY201
+J201F,2026-10-01,Processing Fees,3.0,CAD,PAY201
+J202R,2026-10-02,Donation Revenue,200.0,CAD,PAY202
+J202F,2026-10-02,Processing Fees,7.0,CAD,PAY202
+J203R,2026-10-03,Donation Revenue,100.0,CAD,PAY203
+J203F,2026-10-03,Processing Fees,3.5,CAD,PAY203
+J204R,2026-10-04,Donation Revenue,80.0,CAD,PAY204
+J204F,2026-10-04,Processing Fees,2.4,CAD,PAY204
+J205R,2026-10-05,Donation Revenue,60.0,CAD,PAY205
+J205F,2026-10-05,Processing Fees,1.8,CAD,PAY205

@@ -1,0 +1,6 @@
+TxnID,Processor,Date,Gross,Fee,Net,Currency,PaymentRef,Type,PayoutID
+S201,Stripe,2026-10-01,100.0,3.0,97.0,CAD,PAY201,Charge,
+S202,Stripe,2026-10-02,200.0,7.0,193.0,CAD,PAY202,Charge,
+S203,Stripe,2026-10-03,100.0,3.5,96.5,CAD,PAY203,Charge,
+S204,Stripe,2026-10-04,80.0,2.4,77.6,CAD,PAY204,Charge,
+S205,Stripe,2026-10-05,60.0,1.8,58.2,CAD,PAY205,Charge,
